@@ -9,12 +9,10 @@ import org.creepebucket.creepebucketlib.lib.api.widgets.Renderable;
 import java.util.ArrayList;
 import java.util.List;
 
-
 import static org.creepebucket.creepebucketlib.lib.api.Coordinate.*;
-
 import static org.creepebucket.creepebucketlib.ModUtils.now;
 
-    /**
+/**
      * UI 控件基类：提供位置和尺寸的基础支持，通过实现功能接口来获得能力。
      */
 public abstract class Widget {
@@ -267,8 +265,8 @@ public abstract class Widget {
         return this;
     }
 
-    public Widget testColor(int color) {
-            return textColor(new Color(color));
+    public Widget textColor(int color) {
+        return textColor(new Color(color));
     }
 
     @SuppressWarnings("unchecked")
@@ -280,8 +278,16 @@ public abstract class Widget {
         return mainColor(color).textColor(color);
     }
 
+    public Widget color(int color) {
+        return color(new Color(color));
+    }
+
     public Widget allColor(Color color) {
         return mainColor(color).textColor(color).bgColor(color);
+    }
+
+    public Widget allColor(int color) {
+        return allColor(new Color(color));
     }
 
     public Widget addClickBehavior(Runnable r) {
